@@ -123,8 +123,6 @@ export const STAYS: Stay[] = [
 		],
 		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
 		propertyLabel: 'Entire serviced apartment',
-		pricePerNight: 18000,
-		currency: 'KES',
 		sleepSpaces: [
 			{
 				title: 'Bedroom 1',
@@ -188,8 +186,6 @@ export const STAYS: Stay[] = [
 		],
 		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
 		propertyLabel: 'Entire serviced apartment',
-		pricePerNight: 14000,
-		currency: 'KES',
 		sleepSpaces: [
 			{
 				title: 'Bedroom 1',
