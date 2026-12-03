@@ -25,7 +25,7 @@ export function SiteHeader () {
 					className="flex items-center gap-2.5"
 					aria-label="Raha Stays home"
 				>
-					<LogoMark size={40} priority />
+					<LogoMark size={50} priority />
 					<span className="font-heading text-[1.35rem] leading-none font-medium tracking-[-0.01em] text-ink">
 						Raha Stays
 					</span>
@@ -82,7 +82,7 @@ export function SiteHeader () {
 							className="flex items-center gap-2.5"
 							onClick={handleCloseMenu}
 						>
-							<LogoMark size={40} />
+							<LogoMark size={50} />
 							<span className="font-heading text-[1.35rem] leading-none font-medium tracking-[-0.01em] text-ink">
 								Raha Stays
 							</span>
