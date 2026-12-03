@@ -104,8 +104,8 @@ export const CLIENT_PERSONAS: ClientPersona[] = [
 		],
 		ctaLabel: 'Request Long-Stay Rate',
 		ctaHref: '/#long-stay',
-		image: '/images/stays/riara-one/master-bedroom-1.jpg',
-		imageAlt: 'Furnished bedroom ready for expat arrivals',
+		image: '/images/stays/riara-one/twin-bedroom-1.jpg',
+		imageAlt: 'Furnished twin bedroom ready for expat arrivals',
 	},
 	{
 		id: 'corporate',
@@ -149,7 +149,7 @@ export const CLIENT_PERSONAS: ClientPersona[] = [
 		],
 		ctaLabel: 'Request Long-Stay Rate',
 		ctaHref: '/#long-stay',
-		image: '/images/stays/riara-one/bathroom.jpg',
-		imageAlt: 'Modern bathroom in a long-stay serviced home',
+		image: '/images/stays/riara-one/living-space-2.jpg',
+		imageAlt: 'Bright living room in a furnished long-stay serviced home',
 	},
 ]
