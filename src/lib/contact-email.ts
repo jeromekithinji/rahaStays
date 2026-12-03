@@ -11,14 +11,32 @@ import {
 	SUPPORT_OPTIONS,
 	TIMELINE_OPTIONS,
 } from '@/data/property-enquiry'
+import { type Database, getDatabase } from '@/lib/database'
 
 export type ContactFormResult =
 	| { ok: true }
 	| { ok: false; error: string }
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'bookings@rahalink.com'
+type FormField = [string, string]
+
+interface SubmissionEmail {
+	formType: string
+	subject: string
+	replyTo: string
+	fields: FormField[]
+}
+
+const NEWSLETTER_FORM_TYPE = 'Newsletter Signup'
+
 const FROM_EMAIL =
 	process.env.CONTACT_FROM_EMAIL ?? 'Raha Stays <onboarding@resend.dev>'
+
+const CONTACT_RECIPIENTS = [
+	'kithinjijerome@gmail.com',
+	'wanjikuhk@gmail.com',
+	'hello.rahastays@gmail.com',
+	'bookings@rahalink.com',
+]
 
 function getString (formData: FormData, key: string) {
 	const value = formData.get(key)
@@ -47,45 +65,96 @@ function labelsFor (
 	return values.map((value) => labelFor(options, value)).join(', ')
 }
 
-function formatLines (lines: [string, string][]) {
-	return lines
+function formatLines (fields: FormField[]) {
+	return fields
 		.filter(([, value]) => Boolean(value))
 		.map(([label, value]) => `${label}: ${value}`)
 		.join('\n')
 }
 
+async function saveSubmission (
+	database: Database,
+	{ formType, replyTo, fields }: SubmissionEmail,
+) {
+	if (formType === NEWSLETTER_FORM_TYPE) {
+		await database`
+			INSERT INTO newsletter_signups (email)
+			VALUES (${replyTo})
+			ON CONFLICT (email) DO NOTHING
+		`
+		return
+	}
+
+	const payload = Object.fromEntries(
+		fields.filter(([, value]) => Boolean(value)),
+	)
+
+	await database`
+		INSERT INTO enquiries (form_type, reply_to, payload)
+		VALUES (${formType}, ${replyTo}, ${JSON.stringify(payload)}::jsonb)
+	`
+}
+
+/**
+ * Saves a submission to the database, then emails it to the team.
+ *
+ * The database is the main record. If saving fails, the email is still
+ * sent. If sending fails but the database saved the submission, the user
+ * still sees success.
+ *
+ * @param submission - The form type, reply address, subject and form fields.
+ * @returns The outcome shown to the user.
+ */
 async function sendEmail ({
+	formType,
 	subject,
 	replyTo,
-	body,
-}: {
-	subject: string
-	replyTo: string
-	body: string
-}): Promise<ContactFormResult> {
+	fields,
+}: SubmissionEmail): Promise<ContactFormResult> {
 	const apiKey = process.env.RESEND_API_KEY
+	const database = getDatabase()
+	let isSaved = false
+
+	if (database) {
+		try {
+			await saveSubmission(database, { formType, subject, replyTo, fields })
+			isSaved = true
+		} catch (error) {
+			console.error('Could not save form submission to the database', error)
+		}
+	} else {
+		console.warn('DATABASE_URL is not set, so the submission was not saved.')
+	}
 
 	if (!apiKey) {
-		return {
-			ok: false,
-			error: 'Email is not configured yet. Please try WhatsApp or email us directly.',
-		}
+		return isSaved
+			? { ok: true }
+			: {
+					ok: false,
+					error:
+						'Email is not configured yet. Please try WhatsApp or email us directly.',
+				}
 	}
 
 	const resend = new Resend(apiKey)
 	const { error } = await resend.emails.send({
 		from: FROM_EMAIL,
-		to: [TO_EMAIL],
+		to: CONTACT_RECIPIENTS,
 		replyTo,
 		subject,
-		text: body,
+		text: formatLines(fields),
 	})
 
 	if (error) {
-		return {
-			ok: false,
-			error: 'Something went wrong sending your message. Please try again.',
-		}
+		console.error('Could not send form notification email', error)
+
+		return isSaved
+			? { ok: true }
+			: {
+					ok: false,
+					error:
+						'Something went wrong sending your message. Please try again.',
+				}
 	}
 
 	return { ok: true }
@@ -105,19 +174,19 @@ export async function sendGeneralEnquiry (
 	}
 
 	const subjectLabel = labelFor(ENQUIRY_SUBJECTS, subjectValue)
-	const body = formatLines([
-		['Form', 'General Enquiry'],
-		['Name', fullName],
-		['Email', email],
-		['Phone / WhatsApp', phone],
-		['Subject', subjectLabel],
-		['Message', message],
-	])
 
 	return sendEmail({
+		formType: 'General Enquiry',
 		subject: `General Enquiry — ${subjectLabel}`,
 		replyTo: email,
-		body,
+		fields: [
+			['Form', 'General Enquiry'],
+			['Name', fullName],
+			['Email', email],
+			['Phone / WhatsApp', phone],
+			['Subject', subjectLabel],
+			['Message', message],
+		],
 	})
 }
 
@@ -143,24 +212,23 @@ export async function sendCorporateEnquiry (
 		? labelFor(PREFERRED_LOCATIONS, preferredLocation)
 		: ''
 
-	const body = formatLines([
-		['Form', 'Corporate Accommodation Enquiry'],
-		['Company', companyName],
-		['Contact Person', contactPerson],
-		['Email', email],
-		['Telephone', telephone],
-		['Number of Guests', guests],
-		['Preferred Location', locationLabel],
-		['Expected Arrival', expectedArrival],
-		['Duration', duration],
-		['Apartments Required', apartments],
-		['Additional Requirements', requirements],
-	])
-
 	return sendEmail({
+		formType: 'Corporate Accommodation Enquiry',
 		subject: `Corporate Enquiry — ${companyName}`,
 		replyTo: email,
-		body,
+		fields: [
+			['Form', 'Corporate Accommodation Enquiry'],
+			['Company', companyName],
+			['Contact Person', contactPerson],
+			['Email', email],
+			['Telephone', telephone],
+			['Number of Guests', guests],
+			['Preferred Location', locationLabel],
+			['Expected Arrival', expectedArrival],
+			['Duration', duration],
+			['Apartments Required', apartments],
+			['Additional Requirements', requirements],
+		],
 	})
 }
 
@@ -199,44 +267,43 @@ export async function sendPropertyEnquiry (
 		return { ok: false, error: 'Please complete all required fields.' }
 	}
 
-	const body = formatLines([
-		['Form', 'Property Management Enquiry'],
-		['Full name', fullName],
-		['Email', email],
-		['Phone / WhatsApp', phone],
-		['Based in', basedIn],
-		[
-			'Owner / Investor / Representative',
-			labelFor(OWNER_ROLES, ownerRole),
-		],
-		['Support needed', labelsFor(SUPPORT_OPTIONS, support)],
-		[
-			'Already have a property',
-			labelFor(HAS_PROPERTY_OPTIONS, hasProperty),
-		],
-		['Property location', location],
-		['Property type', labelFor(PROPERTY_TYPES, propertyType)],
-		['Bedrooms or units', bedrooms],
-		[
-			'Current status',
-			labelFor(PROPERTY_STATUS_OPTIONS, propertyStatus),
-		],
-		['Timeline', labelFor(TIMELINE_OPTIONS, timeline)],
-		['Goals', goals],
-		['Budget', labelFor(BUDGET_RANGES, budget)],
-		['Currently earning rental income', rentalIncome],
-		[
-			'Preferred contact method',
-			labelFor(CONTACT_METHODS, contactMethod),
-		],
-		['Preferred contact time', preferredTime],
-		['Consent', 'Yes'],
-	])
-
 	return sendEmail({
+		formType: 'Property Management Enquiry',
 		subject: `Property Management Enquiry — ${fullName}`,
 		replyTo: email,
-		body,
+		fields: [
+			['Form', 'Property Management Enquiry'],
+			['Full name', fullName],
+			['Email', email],
+			['Phone / WhatsApp', phone],
+			['Based in', basedIn],
+			[
+				'Owner / Investor / Representative',
+				labelFor(OWNER_ROLES, ownerRole),
+			],
+			['Support needed', labelsFor(SUPPORT_OPTIONS, support)],
+			[
+				'Already have a property',
+				labelFor(HAS_PROPERTY_OPTIONS, hasProperty),
+			],
+			['Property location', location],
+			['Property type', labelFor(PROPERTY_TYPES, propertyType)],
+			['Bedrooms or units', bedrooms],
+			[
+				'Current status',
+				labelFor(PROPERTY_STATUS_OPTIONS, propertyStatus),
+			],
+			['Timeline', labelFor(TIMELINE_OPTIONS, timeline)],
+			['Goals', goals],
+			['Budget', labelFor(BUDGET_RANGES, budget)],
+			['Currently earning rental income', rentalIncome],
+			[
+				'Preferred contact method',
+				labelFor(CONTACT_METHODS, contactMethod),
+			],
+			['Preferred contact time', preferredTime],
+			['Consent', 'Yes'],
+		],
 	})
 }
 
@@ -271,21 +338,20 @@ export async function sendLongStayEnquiry (
 		return { ok: false, error: 'Please enter your company name.' }
 	}
 
-	const body = formatLines([
-		['Form', 'Long-Stay Rate Request'],
-		['Booking type', labelFor(LONG_STAY_BOOKING_TYPES, bookingType)],
-		['Full name', fullName],
-		['Company name', companyName],
-		['Email', email],
-		['Phone / WhatsApp', phone],
-		['Length of stay', labelFor(LONG_STAY_LENGTHS, lengthOfStay)],
-		['Message', message],
-	])
-
 	return sendEmail({
+		formType: 'Long-Stay Rate Request',
 		subject: `Long-Stay Rate Request — ${fullName}`,
 		replyTo: email,
-		body,
+		fields: [
+			['Form', 'Long-Stay Rate Request'],
+			['Booking type', labelFor(LONG_STAY_BOOKING_TYPES, bookingType)],
+			['Full name', fullName],
+			['Company name', companyName],
+			['Email', email],
+			['Phone / WhatsApp', phone],
+			['Length of stay', labelFor(LONG_STAY_LENGTHS, lengthOfStay)],
+			['Message', message],
+		],
 	})
 }
 
@@ -298,14 +364,13 @@ export async function sendNewsletterSignup (
 		return { ok: false, error: 'Please enter your email address.' }
 	}
 
-	const body = formatLines([
-		['Form', 'Newsletter Signup'],
-		['Email', email],
-	])
-
 	return sendEmail({
+		formType: NEWSLETTER_FORM_TYPE,
 		subject: `Newsletter Signup — ${email}`,
 		replyTo: email,
-		body,
+		fields: [
+			['Form', 'Newsletter Signup'],
+			['Email', email],
+		],
 	})
 }
