@@ -31,12 +31,7 @@ const NEWSLETTER_FORM_TYPE = 'Newsletter Signup'
 const FROM_EMAIL =
 	process.env.CONTACT_FROM_EMAIL ?? 'Raha Stays <onboarding@resend.dev>'
 
-const CONTACT_RECIPIENTS = [
-	'kithinjijerome@gmail.com',
-	'wanjikuhk@gmail.com',
-	'hello.rahastays@gmail.com',
-	'bookings@rahalink.com',
-]
+const CONTACT_RECIPIENTS = ['bookings@rahalink.com']
 
 function getString (formData: FormData, key: string) {
 	const value = formData.get(key)
