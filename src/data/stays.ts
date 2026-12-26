@@ -242,62 +242,6 @@ export const STAYS: Stay[] = [
 		mapLink: 'https://maps.google.com/?q=Riara+One+Lavington+Nairobi',
 	},
 	{
-		id: 'zenith-gardens',
-		title: 'Zenith Gardens',
-		location: 'Brookside Gardens, Westlands',
-		beds: 3,
-		guests: 6,
-		summary: 'Spacious 3-Bedroom Apartment in Westlands',
-		description: [
-			'Located in Brookside Gardens, Westlands, Zenith Gardens offers spacious 3-bedroom apartments designed for comfortable city living.',
-			'The development combines generous living spaces with a quiet residential setting, while remaining close to Westlands’ shopping, dining and business hubs.',
-		],
-		image: '/images/stays/zenith-gardens/outside-building-1.jpg',
-		images: [
-			'/images/stays/zenith-gardens/outside-building-1.jpg',
-			'/images/stays/zenith-gardens/living.jpg',
-		],
-		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
-		propertyLabel: 'Entire serviced apartment',
-		sleepSpaces: [
-			{
-				title: 'Bedroom 1',
-				detail: '1 king bed',
-				image: '/images/stays/zenith-gardens/living.jpg',
-			},
-			{
-				title: 'Bedroom 2',
-				detail: '1 queen bed',
-				image: '/images/stays/zenith-gardens/living.jpg',
-			},
-			{
-				title: 'Bedroom 3',
-				detail: '1 queen bed',
-				image: '/images/stays/zenith-gardens/living.jpg',
-			},
-		],
-		amenities: [
-			{ label: '3 spacious bedrooms', icon: 'bed', category: 'Bedroom and laundry' },
-			{ label: 'Living and dining area', icon: 'sparkles', category: 'Kitchen and dining' },
-			{ label: 'Private balcony', icon: 'balcony', category: 'Outdoor' },
-			{ label: 'Swimming pool', icon: 'waves', category: 'Parking and facilities' },
-			{ label: 'Landscaped gardens', icon: 'mountain', category: 'Outdoor' },
-			{ label: 'Secure parking', icon: 'car', category: 'Parking and facilities' },
-			{ label: '24-hour security', icon: 'shield', category: 'Parking and facilities' },
-			{ label: 'CCTV surveillance', icon: 'shield', category: 'Parking and facilities' },
-			{ label: 'Controlled access', icon: 'shield', category: 'Parking and facilities' },
-			{ label: 'Convenient Westlands location', icon: 'sparkles', category: 'Scenic views' },
-			{ label: 'Easy access to shopping centres, restaurants and business districts', icon: 'sparkles', category: 'Scenic views' },
-		],
-		neighborhood: 'Brookside Gardens, Westlands',
-		neighborhoodHighlights: [
-			'A quiet residential setting in Brookside Gardens with easy access to Westlands’ shopping, dining and business hubs.',
-		],
-		mapEmbedUrl:
-			'https://www.openstreetmap.org/export/embed.html?bbox=36.790%2C-1.275%2C36.820%2C-1.255&layer=mapnik&marker=-1.265%2C36.805',
-		mapLink: 'https://maps.google.com/?q=Brookside+Gardens+Westlands+Nairobi',
-	},
-	{
 		id: 'vipingo-ridge',
 		title: 'Vipingo Ridge Swahili Villa',
 		location: 'Vipingo Ridge, Kenya Coast',
