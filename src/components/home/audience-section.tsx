@@ -6,7 +6,7 @@ export function AudienceSection () {
 	return (
 		<section
 			id="who"
-			className="bg-cream px-5 pt-10 pb-16 lg:px-8 lg:pt-14 lg:pb-24"
+			className="overflow-x-clip bg-cream px-5 pt-10 pb-16 lg:px-8 lg:pt-14 lg:pb-24"
 		>
 			<div className="mx-auto max-w-[1280px]">
 				<h2 className="font-heading text-[1.55rem] leading-tight font-medium tracking-[-0.02em] text-ink lg:text-[2.15rem]">
