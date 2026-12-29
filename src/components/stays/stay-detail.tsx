@@ -67,8 +67,9 @@ export function StayDetail ({ stay }: StayDetailProps) {
 				<div className="min-w-0">
 					<div className="border-b border-[#e6e3db] pb-8">
 						<h2 className="text-[1.2rem] font-semibold text-ink">
-							{stay.propertyLabel ?? 'Entire stay'} hosted by
-							Raha Stays
+							{stay.detailHeading ??
+								`${stay.propertyLabel ?? 'Entire stay'} ` +
+									'hosted by Raha Stays'}
 						</h2>
 						{specs ? (
 							<p className="mt-2 text-[0.95rem] text-muted-foreground">

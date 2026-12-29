@@ -56,6 +56,7 @@ export interface Stay {
 	isComingSoon?: boolean
 	filters: StayFilter[]
 	propertyLabel?: string
+	detailHeading?: string
 	pricePerNight?: number
 	currency?: string
 	sleepSpaces?: StaySleepSpace[]
@@ -93,7 +94,7 @@ export const STAYS: Stay[] = [
 	{
 		id: 'riara-one',
 		title: 'Riara One Residency',
-		location: 'Lavington, Nairobi',
+		location: 'Riara One, Lavington, Nairobi',
 		beds: 2,
 		baths: 2,
 		guests: 4,
@@ -120,6 +121,9 @@ export const STAYS: Stay[] = [
 			'/images/stays/riara-one/bathroom.jpg',
 			'/images/stays/riara-one/balcony.jpg',
 			'/images/stays/riara-one/welcome-message.jpg',
+			'/images/stays/riara-one-amenities/pool.jpg',
+			'/images/stays/riara-one-amenities/gym.jpg',
+			'/images/stays/riara-one-amenities/play-area.webp',
 		],
 		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
 		propertyLabel: 'Entire serviced apartment',
@@ -142,6 +146,7 @@ export const STAYS: Stay[] = [
 			{ label: 'Heated swimming pool', icon: 'waves', category: 'Parking and facilities' },
 			{ label: 'Free parking', icon: 'car', category: 'Parking and facilities' },
 			{ label: 'Fully equipped gym', icon: 'dumbbell', category: 'Parking and facilities' },
+			{ label: 'Kids play area', icon: 'sparkles', category: 'Parking and facilities' },
 			{ label: 'Washer', icon: 'shirt', category: 'Bedroom and laundry' },
 			{ label: 'Smart TV', icon: 'tv', category: 'Entertainment' },
 			{ label: 'Hot showers', icon: 'droplets', category: 'Bathroom' },
@@ -159,7 +164,7 @@ export const STAYS: Stay[] = [
 			{ label: 'Air conditioning', icon: 'wind', category: 'Heating and cooling' },
 			{ label: 'Housekeeping', icon: 'sparkles', category: 'Services' },
 		],
-		neighborhood: 'Lavington, Nairobi',
+		neighborhood: 'Riara One, Lavington, Nairobi',
 		neighborhoodHighlights: [
 			'The Lavington and Riara area offers leafy surroundings and convenient access to the rest of Nairobi. Kilimani, Kileleshwa, Karen and the central business district are within reach via nearby major roads.',
 			'Junction Mall is close by, along with Quickmart, Carrefour, Java House, Artcaffé, restaurants and cafés. International schools, hospitals, gyms and business hubs are also found in the wider area. Whether you are visiting for business, a family trip, medical appointments or leisure, the neighbourhood offers a practical base for short and extended stays.',
@@ -170,8 +175,8 @@ export const STAYS: Stay[] = [
 	},
 	{
 		id: 'riara-one-furnished',
-		title: '2 Bedroom Furnished Apartment at Riara One Residence',
-		location: 'Lavington, Nairobi',
+		title: 'The Vista Haven - 2 Bedroom Apartment',
+		location: 'Riara One, Lavington, Nairobi',
 		beds: 2,
 		baths: 2,
 		guests: 4,
@@ -183,6 +188,7 @@ export const STAYS: Stay[] = [
 		],
 		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
 		propertyLabel: 'Entire serviced apartment',
+		detailHeading: 'Where Nairobi Living Meets Elevated Comfort',
 		image: '/images/stays/riara-one-furnished/living-1.jpg',
 		images: [
 			'/images/stays/riara-one-furnished/living-1.jpg',
@@ -195,6 +201,9 @@ export const STAYS: Stay[] = [
 			'/images/stays/riara-one-furnished/bathroom-1.jpg',
 			'/images/stays/riara-one-furnished/bathroom-2.jpg',
 			'/images/stays/riara-one-furnished/dresser-1.jpg',
+			'/images/stays/riara-one-amenities/pool.jpg',
+			'/images/stays/riara-one-amenities/gym.jpg',
+			'/images/stays/riara-one-amenities/play-area.webp',
 		],
 		sleepSpaces: [
 			{
@@ -215,6 +224,7 @@ export const STAYS: Stay[] = [
 			{ label: 'Heated swimming pool', icon: 'waves', category: 'Parking and facilities' },
 			{ label: 'Free parking', icon: 'car', category: 'Parking and facilities' },
 			{ label: 'Fully equipped gym', icon: 'dumbbell', category: 'Parking and facilities' },
+			{ label: 'Kids play area', icon: 'sparkles', category: 'Parking and facilities' },
 			{ label: 'Washer', icon: 'shirt', category: 'Bedroom and laundry' },
 			{ label: 'Smart TV', icon: 'tv', category: 'Entertainment' },
 			{ label: 'Hot showers', icon: 'droplets', category: 'Bathroom' },
@@ -232,7 +242,82 @@ export const STAYS: Stay[] = [
 			{ label: 'Air conditioning', icon: 'wind', category: 'Heating and cooling' },
 			{ label: 'Housekeeping', icon: 'sparkles', category: 'Services' },
 		],
-		neighborhood: 'Lavington, Nairobi',
+		neighborhood: 'Riara One, Lavington, Nairobi',
+		neighborhoodHighlights: [
+			'The Lavington and Riara area offers leafy surroundings and convenient access to the rest of Nairobi. Kilimani, Kileleshwa, Karen and the central business district are within reach via nearby major roads.',
+			'Junction Mall is within walking distance, along with Quickmart, Carrefour, Java House, Artcaffé, restaurants and cafés. International schools, hospitals, gyms and business hubs are also found in the wider area.',
+		],
+		mapEmbedUrl:
+			'https://www.openstreetmap.org/export/embed.html?bbox=36.760%2C-1.305%2C36.790%2C-1.285&layer=mapnik&marker=-1.295%2C36.775',
+		mapLink: 'https://maps.google.com/?q=Riara+One+Lavington+Nairobi',
+	},
+	{
+		id: 'riara-one-elegant',
+		title: 'Elegant 2 Bedroom Furnished Apartment',
+		location: 'Riara One, Lavington, Nairobi',
+		beds: 2,
+		baths: 2,
+		guests: 4,
+		summary:
+			'Elegant 2 Bedroom Furnished Apartment. High speed WIFI, UN standard Security and more.',
+		description: [
+			'Enjoy modern city living in this beautifully furnished two-bedroom apartment in the heart of Lavington, just a short walk from The Junction Mall. Ideal for business travellers, holidaymakers and extended stays, the apartment offers a comfortable blend of style, convenience and privacy.',
+			'Relax in the inviting living space or enjoy the surrounding city views from your private balcony. With easy access to shopping, restaurants and essential amenities, you will have everything you need within reach.',
+			'Your comfort and peace of mind are assured with UN-certified security, making this an ideal home away from home in Nairobi.',
+		],
+		filters: ['apartments', 'nairobi', 'long-stays', 'corporate'],
+		propertyLabel: 'Entire serviced apartment',
+		image: '/images/stays/riara-one-elegant/living-1.jpg',
+		images: [
+			'/images/stays/riara-one-elegant/living-1.jpg',
+			'/images/stays/riara-one-elegant/dining-1.jpg',
+			'/images/stays/riara-one-elegant/kitchen-1.jpg',
+			'/images/stays/riara-one-elegant/bedroom-1.jpg',
+			'/images/stays/riara-one-elegant/bedroom-2.jpg',
+			'/images/stays/riara-one-elegant/balcony-1.jpg',
+			'/images/stays/riara-one-elegant/dining-2.jpg',
+			'/images/stays/riara-one-amenities/pool.jpg',
+			'/images/stays/riara-one-amenities/gym.jpg',
+			'/images/stays/riara-one-amenities/play-area.webp',
+		],
+		sleepSpaces: [
+			{
+				title: 'Bedroom 1',
+				detail: 'Furnished bedroom',
+				image: '/images/stays/riara-one-elegant/bedroom-1.jpg',
+			},
+			{
+				title: 'Bedroom 2',
+				detail: 'Furnished bedroom',
+				image: '/images/stays/riara-one-elegant/bedroom-2.jpg',
+			},
+		],
+		amenities: [
+			{ label: 'City view', icon: 'mountain', category: 'Scenic views' },
+			{ label: 'Fully equipped kitchen', icon: 'utensils', category: 'Kitchen and dining' },
+			{ label: 'High speed WiFi', icon: 'wifi', category: 'Internet and office' },
+			{ label: 'Heated swimming pool', icon: 'waves', category: 'Parking and facilities' },
+			{ label: 'Free parking', icon: 'car', category: 'Parking and facilities' },
+			{ label: 'Fully equipped gym', icon: 'dumbbell', category: 'Parking and facilities' },
+			{ label: 'Kids play area', icon: 'sparkles', category: 'Parking and facilities' },
+			{ label: 'Washer', icon: 'shirt', category: 'Bedroom and laundry' },
+			{ label: 'Smart TV', icon: 'tv', category: 'Entertainment' },
+			{ label: 'Hot showers', icon: 'droplets', category: 'Bathroom' },
+			{ label: 'Dedicated workspace', icon: 'sparkles', category: 'Internet and office' },
+			{ label: 'UN-approved security', icon: 'shield', category: 'Parking and facilities' },
+			{ label: 'Coffee maker', icon: 'coffee', category: 'Kitchen and dining' },
+			{ label: 'Bathtub', icon: 'bathtub', category: 'Bathroom' },
+			{ label: 'Hair dryer', icon: 'hairDryer', category: 'Bathroom' },
+			{ label: 'Cleaning products', icon: 'spray', category: 'Bathroom' },
+			{ label: 'Hot water', icon: 'droplets', category: 'Bathroom' },
+			{ label: 'Hangers', icon: 'hanger', category: 'Bedroom and laundry' },
+			{ label: 'Bed linens', icon: 'bed', category: 'Bedroom and laundry' },
+			{ label: 'Private balcony', icon: 'balcony', category: 'Outdoor' },
+			{ label: 'High speed lifts', icon: 'elevator', category: 'Parking and facilities' },
+			{ label: 'Air conditioning', icon: 'wind', category: 'Heating and cooling' },
+			{ label: 'Housekeeping', icon: 'sparkles', category: 'Services' },
+		],
+		neighborhood: 'Riara One, Lavington, Nairobi',
 		neighborhoodHighlights: [
 			'The Lavington and Riara area offers leafy surroundings and convenient access to the rest of Nairobi. Kilimani, Kileleshwa, Karen and the central business district are within reach via nearby major roads.',
 			'Junction Mall is within walking distance, along with Quickmart, Carrefour, Java House, Artcaffé, restaurants and cafés. International schools, hospitals, gyms and business hubs are also found in the wider area.',
